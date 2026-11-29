@@ -1,0 +1,28 @@
+# ---
+# schema: .sigmaos-component JSON schema
+# ---
+
+[component]
+name = "sigmaos-paccache"
+kind = "package_manager"
+version = "0.1.0"
+format = "bash"
+id = "sigmaos-paccache"
+license = "GPL-3.0-or-later"
+description = "Clean pacman package cache. Removes old package versions while keeping recent ones for rollback. Inspired by Arch Linux paccache."
+
+[component.metadata]
+category = "sigmaos"
+branch = "main"
+docs = "github-wiki"
+
+[contract]
+provides = ["package_manager"]
+depends_on = ["sigmaos-pacman"]
+
+[maturity]
+status = "Stable"
+test_evidence = "Shell script syntax validated"
+next_milestone = "Integration with sigmaos-update"
+
+# ---
