@@ -44,12 +44,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 process::exit(1);
             }
             let size: u64 = args[4].parse().unwrap_or(0);
-            let pkg = CachedPackage::new(
-                args[2].clone(),
-                args[3].clone(),
-                size,
-                args[5].clone(),
-            );
+            let pkg = CachedPackage::new(args[2].clone(), args[3].clone(), size, args[5].clone());
             manager.add_package(pkg)?;
             manager.save()?;
             println!("Package '{}' version '{}' added to cache", args[2], args[3]);
@@ -98,7 +93,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             let packages = manager.list_packages();
             println!("Cached Packages: {}", packages.len());
             for pkg in packages {
-                println!("  {} {} - {} bytes - {} accesses", pkg.name, pkg.version, pkg.size, pkg.access_count);
+                println!(
+                    "  {} {} - {} bytes - {} accesses",
+                    pkg.name, pkg.version, pkg.size, pkg.access_count
+                );
             }
             Ok(())
         }
@@ -110,7 +108,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             let packages = manager.list_packages_by_name(&args[2]);
             println!("Packages named '{}': {}", args[2], packages.len());
             for pkg in packages {
-                println!("  {} - {} bytes - {} accesses", pkg.version, pkg.size, pkg.access_count);
+                println!(
+                    "  {} - {} bytes - {} accesses",
+                    pkg.version, pkg.size, pkg.access_count
+                );
             }
             Ok(())
         }

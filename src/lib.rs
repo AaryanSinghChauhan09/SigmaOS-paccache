@@ -146,9 +146,7 @@ impl CacheConfig {
 
     /// Lists packages by name.
     pub fn list_packages_by_name(&self, name: &str) -> Vec<&CachedPackage> {
-        self.packages.values()
-            .filter(|p| p.name == name)
-            .collect()
+        self.packages.values().filter(|p| p.name == name).collect()
     }
 
     /// Calculates total cache size.
@@ -173,9 +171,7 @@ impl CacheConfig {
 
     /// Finds stale packages for cleanup.
     pub fn find_stale_packages(&self) -> Vec<&CachedPackage> {
-        self.packages.values()
-            .filter(|p| p.is_stale())
-            .collect()
+        self.packages.values().filter(|p| p.is_stale()).collect()
     }
 
     /// Finds least recently used packages.
@@ -187,7 +183,9 @@ impl CacheConfig {
 
     /// Removes stale packages.
     pub fn cleanup_stale(&mut self) -> Result<usize, CacheError> {
-        let stale_keys: Vec<String> = self.packages.iter()
+        let stale_keys: Vec<String> = self
+            .packages
+            .iter()
             .filter(|(_, p)| p.is_stale())
             .map(|(k, _)| k.clone())
             .collect();
@@ -273,10 +271,7 @@ impl CacheManager {
             CacheConfig::new()
         };
 
-        Ok(Self {
-            config,
-            cache_path,
-        })
+        Ok(Self { config, cache_path })
     }
 
     /// Saves the current configuration.
@@ -488,18 +483,22 @@ mod tests {
     #[test]
     fn test_total_size() {
         let mut config = CacheConfig::new();
-        config.add_package(CachedPackage::new(
-            "kernel".to_string(),
-            "6.0".to_string(),
-            1000000,
-            "/var/cache/kernel-6.0.tar.gz".to_string(),
-        )).unwrap();
-        config.add_package(CachedPackage::new(
-            "gcc".to_string(),
-            "12.0".to_string(),
-            2000000,
-            "/var/cache/gcc-12.0.tar.gz".to_string(),
-        )).unwrap();
+        config
+            .add_package(CachedPackage::new(
+                "kernel".to_string(),
+                "6.0".to_string(),
+                1000000,
+                "/var/cache/kernel-6.0.tar.gz".to_string(),
+            ))
+            .unwrap();
+        config
+            .add_package(CachedPackage::new(
+                "gcc".to_string(),
+                "12.0".to_string(),
+                2000000,
+                "/var/cache/gcc-12.0.tar.gz".to_string(),
+            ))
+            .unwrap();
 
         assert_eq!(config.total_size(), 3000000);
     }
@@ -508,12 +507,14 @@ mod tests {
     fn test_usage_percent() {
         let mut config = CacheConfig::new();
         config.set_max_size(1); // 1 GB
-        config.add_package(CachedPackage::new(
-            "kernel".to_string(),
-            "6.0".to_string(),
-            1024 * 1024 * 1024, // 1 GB
-            "/var/cache/kernel-6.0.tar.gz".to_string(),
-        )).unwrap();
+        config
+            .add_package(CachedPackage::new(
+                "kernel".to_string(),
+                "6.0".to_string(),
+                1024 * 1024 * 1024, // 1 GB
+                "/var/cache/kernel-6.0.tar.gz".to_string(),
+            ))
+            .unwrap();
 
         assert_eq!(config.usage_percent(), 100);
         assert!(config.is_full());
