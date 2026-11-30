@@ -20,38 +20,8 @@ Clean pacman package cache. Removes old package versions while keeping recent on
 ./tools-sigmaos.sh install
 ```
 
-## Usage
+## Commands
 
-```bash
-# Keep only the 3 most recent versions of each package
-sigmaos-paccache --keep 3
+`sigmaos-paccache` — Package cache cleaner.
 
-# Remove all uninstalled packages from cache
-sigmaos-paccache --uninstalled
-
-# Keep versions of installed packages only
-sigmaos-paccache --keepinstalled
-
-# Dry run to see what would be removed
-sigmaos-paccache --keep 1 --dry-run
-
-# Verbose output
-sigmaos-paccache --keep 2 --verbose
-```
-
-## Options
-
-| Option | Description |
-|--------|-------------|
-| `-r, --keep <num>` | Keep only the most recent NUM versions of each package |
-| `-k, --keepinstalled` | Keep versions of installed packages |
-| `-u, --uninstalled` | Remove all uninstalled packages from cache |
-| `-d, --dry-run` | Show what would be removed without removing |
-| `-v, --verbose` | Verbose output |
-| `-h, --help` | Show this help |
-
-## See Also
-
-- [SigmaOS-pacman](https://github.com/AaryanSinghChauhan09/SigmaOS-pacman) - Pacman wrapper
-- [SigmaOS-checkupdates](https://github.com/AaryanSinghChauhan09/SigmaOS-checkupdates) - Check for updates
-- [SigmaOS-pacman-contrib](https://github.com/AaryanSinghChauhan09/SigmaOS-pacman-contrib) - pacman-contrib utilities
+- `clean/keep/move/upgrade`
