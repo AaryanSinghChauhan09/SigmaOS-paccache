@@ -105,8 +105,12 @@ TOTAL_SIZE=$(du -sh "$CACHE_DIR" 2>/dev/null | cut -f1)
 
 info "Pacman cache: $TOTAL packages, $TOTAL_SIZE"
 
-# Get installed packages
-INSTALLED=$(pacman -Qq 2>/dev/null || echo "")
+# Get installed packages — prefer the native SigmaOS pacman engine.
+if command -v sigmaos-pacman >/dev/null 2>&1; then
+    INSTALLED=$(sigmaos-pacman list 2>/dev/null | awk '{print $1}' || echo "")
+else
+    INSTALLED=$(pacman -Qq 2>/dev/null || echo "")
+fi
 
 # Function to check if package is installed
 is_installed() {
