@@ -1,6 +1,6 @@
 ---
 name: sigmaos-paccache-maintenance
-description: Maintain SigmaOS-paccache (sigmaos): Clean pacman package cache. Removes old package versions while keeping recent ones for rollback. Inspired by Arch Linux paccache.
+description: "Maintain SigmaOS-paccache (sigmaos): Clean pacman package cache. Removes old package versions while keeping recent ones for rollback. Inspired by Arch Linux paccache."
 ---
 
 # SigmaOS-paccache Maintenance & Parity Skill
