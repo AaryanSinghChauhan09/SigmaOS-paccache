@@ -19,18 +19,18 @@ Use this skill whenever modifying `SigmaOS-paccache` code, tests, manifests, or 
 | **Category** | Package Management |
 | **Language** | unknown |
 | **License** | GPL-3.0-or-later |
-| **Tier** | Not recorded |
+| **Tier** | Not declared in COMPONENT.toml |
 | **Provides** | "package_manager" |
 | **Depends on** | "sigmaos-pacman" |
 
 ## 2. Current Status
 
-- **Working State:** Not recorded
-- **Maturity:** Not recorded
-- **Test Evidence:** Not recorded
-- **Next Milestone:** Not recorded
-- **CI Workflows:** Not recorded
-- **Git State:** Not recorded
+- **Working State:** Implemented — see STATUS.md
+- **Maturity:** Stable
+- **Test Evidence:** Shell script syntax validated
+- **Next Milestone:** Integration with sigmaos-update
+- **CI Workflows:** ci.yml
+- **Git State:** `main` @ 030d928; uncommitted changes present
 
 ## 3. Rules & Guidelines
 
