@@ -8,7 +8,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-paccache
 - **Description:** Clean pacman package cache. Removes old package versions while keeping recent ones for rollback. Inspired by Arch Linux paccache.
-- **Implementation:** Rust crate — 2 source file(s), ~838 LOC
+- **Implementation:** Rust crate — 2 source file(s), ~838 LOC + shell tool(s): `sigmaos-paccache`
 - **Language:** rust · **Maturity:** Stable
 - **Tests:** no `tests/` dir · **CI workflows:** 1
 - **Last commit:** docs: sync AGENTS.md skills and add missing wiki Home.md (2026-12-20)
