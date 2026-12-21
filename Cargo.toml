@@ -3,7 +3,7 @@ name = "sigmaos_paccache"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "SigmaOS component: paccache"
+description = "Clean pacman package cache. Removes old package versions while keeping recent ones for rollback. Inspired by Arch Linux paccache."
 
 [dependencies]
 serde = { version = "1.0", features = ["derive"] }
