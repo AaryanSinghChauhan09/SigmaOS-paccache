@@ -6,7 +6,7 @@
 - **Implementation:** Rust crate — 2 source file(s), ~838 non-empty LOC + shell tool(s): `sigmaos-paccache`
 - **Tests:** none detected
 - **Provides:** `package_manager`
-- **Depends on:** `sigmaos-pacman`
+- **Depends on:** `SigmaOS-pacman`
 
 ## CLI
 
@@ -70,3 +70,4 @@ rather than hand-editing._
 ## Depends on
 
 - [SigmaOS-pacman](https://github.com/AaryanSinghChauhan09/SigmaOS-pacman) — declared dependency
+
