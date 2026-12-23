@@ -3,7 +3,7 @@
 # ---
 
 [component]
-name = "sigmaos-paccache"
+name = "SigmaOS-paccache"
 kind = "package_manager"
 version = "0.1.0"
 format = "bash"
