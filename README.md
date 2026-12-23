@@ -4,7 +4,7 @@
 - **Kind:** package_manager
 - **Language:** Rust · **Maturity:** Stable
 - **Implementation:** Rust crate — 2 source file(s), ~838 non-empty LOC + shell tool(s): `sigmaos-paccache`
-- **Tests:** none detected
+- **Tests:** inline/unit tests detected
 - **Provides:** `package_manager`
 - **Depends on:** `SigmaOS-pacman`
 
