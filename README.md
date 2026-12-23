@@ -70,4 +70,3 @@ rather than hand-editing._
 ## Depends on
 
 - [SigmaOS-pacman](https://github.com/AaryanSinghChauhan09/SigmaOS-pacman) — declared dependency
-
